@@ -41,6 +41,12 @@ namespace Src.Core.Player.PlayerCore
 
         private void Update()
         {
+            // Send Messages does not reliably notify button release.
+            // Read the current action states so rotation, pan and boost cannot stay latched.
+            rotating = _input.actions["Rotate"].IsPressed();
+            panning = _input.actions["Pan"].IsPressed();
+            boosting = _input.actions["Boost"].IsPressed();
+
             if (moveInput == Vector2.zero && lookInput == Vector2.zero && zoomInput == 0f)
                 return;
 
