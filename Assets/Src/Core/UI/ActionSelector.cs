@@ -23,6 +23,10 @@ namespace Src.Core.UI
             }
 
         }
+        public void RequestActionsReset()
+        {
+            _resetActions();
+        }
 
 
         private ActionComponent _buildAction(string buttonText)

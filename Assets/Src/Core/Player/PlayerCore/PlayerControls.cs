@@ -77,10 +77,17 @@ namespace Src.Core.Player.PlayerCore
         public void OnBoost(InputValue value) =>
             boosting = value.isPressed;
 
+        private void _resetSlector()
+        {
+            _controller.ResetSelector();
+            //Maybe something later...
+        }
+
         public void OnWorldClick(InputValue value)
         {
             if (!value.isPressed)
                 return;
+            _resetSlector();
 
             Vector2 mousePosition = Mouse.current.position.ReadValue();
             Ray ray = playerCamera.ScreenPointToRay(mousePosition);

@@ -15,6 +15,11 @@ namespace Src.Core.Player
             _selector.gameObject.SetActive(false);
         }
 
+        public void ResetSelector()
+        {
+            _selector.RequestActionsReset();
+        }
+
         public void ProcessClickOnObject(ITObject tObject, Vector2 screenPosition)
         {
             GameObject selectedObject = tObject.GetGameObject();
