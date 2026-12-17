@@ -30,6 +30,9 @@ namespace Src.Core.Player.PlayerCore
         [Header("Zoom")]
         [Min(0f)] [SerializeField] private float zoomSpeed = 2f;
 
+        [Header("Service")]
+        [SerializeField] private LayerMask interactableLayer;
+
         private Vector2 moveInput;
         private Vector2 lookInput;
         private float zoomInput;
@@ -83,14 +86,28 @@ namespace Src.Core.Player.PlayerCore
             //Maybe something later...
         }
 
+        private bool IsUIObject(Ray ray)
+        {
+            if (Physics.Raycast(ray, out RaycastHit hit, Mathf.Infinity, interactableLayer))
+                return true;
+            
+            return false;
+        }
+
         public void OnWorldClick(InputValue value)
         {
             if (!value.isPressed)
                 return;
-            _resetSlector();
+
 
             Vector2 mousePosition = Mouse.current.position.ReadValue();
             Ray ray = playerCamera.ScreenPointToRay(mousePosition);
+
+            if (IsUIObject(ray))
+            {
+                _resetSlector();
+            }
+                
 
             if (!Physics.Raycast(ray, out RaycastHit hit))
                 return;
