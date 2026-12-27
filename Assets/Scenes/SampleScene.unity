@@ -182,6 +182,9 @@ MonoBehaviour:
   minPitch: 10
   maxPitch: 80
   zoomSpeed: 2
+  interactableLayer:
+    serializedVersion: 2
+    m_Bits: 32
 --- !u!114 &81428424
 MonoBehaviour:
   m_ObjectHideFlags: 0

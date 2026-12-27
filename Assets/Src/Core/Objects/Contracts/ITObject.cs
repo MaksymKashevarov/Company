@@ -5,6 +5,7 @@ namespace Src.Core.Objects
     public interface ITObject
     {
         ObjectData GetObjectData();
-        GameObject GetGameObject();
+        IObject GetObject();
+        void Delete();
     }
 }

@@ -22,7 +22,8 @@ namespace Src.Core.Player
 
         public void ProcessClickOnObject(ITObject tObject, Vector2 screenPosition)
         {
-            GameObject selectedObject = tObject.GetGameObject();
+            IObject presentObject = tObject.GetObject();
+            GameObject selectedObject = presentObject.GetGameObject();
 
             RectTransform canvasRect = (RectTransform)_canvas.transform;
             RectTransform selectorRect = (RectTransform)_selector.transform;

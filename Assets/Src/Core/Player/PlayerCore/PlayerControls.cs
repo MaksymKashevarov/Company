@@ -102,12 +102,11 @@ namespace Src.Core.Player.PlayerCore
 
             Vector2 mousePosition = Mouse.current.position.ReadValue();
             Ray ray = playerCamera.ScreenPointToRay(mousePosition);
+            if (IsUIObject(ray))
+                return;
 
-            if (!IsUIObject(ray))
-            {
-                _resetSlector();
-            }
-                
+            _resetSlector();
+
 
             if (!Physics.Raycast(ray, out RaycastHit hit))
                 return;

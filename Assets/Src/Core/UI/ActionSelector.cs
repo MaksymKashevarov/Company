@@ -22,6 +22,8 @@ namespace Src.Core.UI
                 ActionComponent actionComponent = _buildAction("Delete");
             }
 
+            //the method might be reimplemented because maybe giving the payload of actions is more usefull for emergent actions meaning that actions will appear accordingly to payload, if action is missing or = null this means that this action for this object is disabled
+
         }
         public void RequestActionsReset()
         {

@@ -6,10 +6,27 @@ namespace Src.Core.Objects
     public class ObjectInfo : MonoBehaviour, ITObject
     {
         [SerializeField] private ObjectData _objectType;
-        
-        public GameObject GetGameObject()
+        [SerializeField] private GameObject _interfaceObject;
+        private IObject _object = null;
+
+        public void Delete()
         {
-            return this.gameObject;
+            //Administrative Action! Leave it blank for now!
+        }
+
+        private void Awake()
+        {
+            _object = _interfaceObject.GetComponent<IObject>();
+        }
+
+        public IObject GetObject()
+        {
+            if (_object == null)
+            {
+                Debug.LogAssertion($"ObjectInfo: Object {_objectType.name} is null. Please assign an object in the inspector.");
+                return null;
+            }
+            return _object;
         }
 
         public ObjectData GetObjectData()
