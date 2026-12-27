@@ -9,35 +9,33 @@ namespace Src.Core.UI
         [SerializeField] private ActionComponent _actionComponent;
         private List<ActionComponent> _actions = new List<ActionComponent>();
 
-        public void RequestActionBuild(ITObject tObject)
+        public bool RequestActionBuild(List<ObjectAction> actions)
         {
             _resetActions();
-            ObjectData data = tObject.GetObjectData();
-            if (data == null)
+            if (actions == null)
+                return false;
+
+            foreach (ObjectAction action in actions)
             {
-                return;
-            }
-            if (!data.IsPersistent())
-            {
-                ActionComponent actionComponent = _buildAction("Delete");
+                if (action.Execute != null)
+                    _buildAction(action);
             }
 
-            //the method might be reimplemented because maybe giving the payload of actions is more usefull for emergent actions meaning that actions will appear accordingly to payload, if action is missing or = null this means that this action for this object is disabled
-
+            return _actions.Count > 0;
         }
+
         public void RequestActionsReset()
         {
             _resetActions();
         }
 
 
-        private ActionComponent _buildAction(string buttonText)
+        private void _buildAction(ObjectAction action)
         {
             ActionComponent component = Instantiate( _actionComponent, this.transform);
             ButtonData data = component.GetButtonData();
-            data.SetText(buttonText);
+            data.SetText(action.Name);
             _actions.Add(component);
-            return component;
         }
 
         private void _resetActions()

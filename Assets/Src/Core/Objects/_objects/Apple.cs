@@ -1,5 +1,6 @@
 namespace Src.Core.Objects
 {
+    using System.Collections.Generic;
     using UnityEngine;
 
     public class Apple : MonoBehaviour, IObject
@@ -14,9 +15,12 @@ namespace Src.Core.Objects
             return this.gameObject;
         }
 
-        public void ReturnActionsPayload()
+        public List<ObjectAction> ReturnActionsPayload()
         {
-            // the method should return Json or any other type of payload that will be used to perform actions on the object
+            return new List<ObjectAction>
+            {
+                new ObjectAction { Name = "Delete", Execute = AskDelete }
+            };
         }
     }
 

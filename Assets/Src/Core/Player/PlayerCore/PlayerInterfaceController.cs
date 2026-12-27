@@ -23,7 +23,6 @@ namespace Src.Core.Player
         public void ProcessClickOnObject(ITObject tObject, Vector2 screenPosition)
         {
             IObject presentObject = tObject.GetObject();
-            GameObject selectedObject = presentObject.GetGameObject();
 
             RectTransform canvasRect = (RectTransform)_canvas.transform;
             RectTransform selectorRect = (RectTransform)_selector.transform;
@@ -33,8 +32,8 @@ namespace Src.Core.Player
                 return;
 
             selectorRect.anchoredPosition = localPosition;
-            _selector.RequestActionBuild(tObject);
-            _selector.gameObject.SetActive(true);
+            bool hasActions = _selector.RequestActionBuild(presentObject?.ReturnActionsPayload());
+            _selector.gameObject.SetActive(hasActions);
         }
     }
 
