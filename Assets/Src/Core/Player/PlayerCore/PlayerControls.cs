@@ -1,6 +1,9 @@
 namespace Src.Core.Player.PlayerCore
 {
+    using System.Collections.Generic;
     using UnityEngine;
+    using UnityEngine.EventSystems;
+    using UnityEngine.UI;
     using UnityEngine.InputSystem;
     using Src.Core.Objects;
 
@@ -30,8 +33,7 @@ namespace Src.Core.Player.PlayerCore
         [Header("Zoom")]
         [Min(0f)] [SerializeField] private float zoomSpeed = 2f;
 
-        [Header("Service")]
-        [SerializeField] private LayerMask interactableLayer;
+        private readonly List<RaycastResult> _uiHits = new List<RaycastResult>();
 
         private Vector2 moveInput;
         private Vector2 lookInput;
@@ -86,11 +88,20 @@ namespace Src.Core.Player.PlayerCore
             //Maybe something later...
         }
 
-        private bool IsUIObject(Ray ray)
+        private bool IsUIObject(Vector2 mousePosition)
         {
-            if (Physics.Raycast(ray, out RaycastHit hit, Mathf.Infinity, interactableLayer))
-                return true;
-            
+            EventSystem eventSystem = EventSystem.current;
+            if (eventSystem == null)
+                return false;
+
+            var pointer = new PointerEventData(eventSystem) { position = mousePosition };
+            eventSystem.RaycastAll(pointer, _uiHits);
+            foreach (RaycastResult hit in _uiHits)
+            {
+                if (hit.module is GraphicRaycaster)
+                    return true;
+            }
+
             return false;
         }
 
@@ -99,15 +110,13 @@ namespace Src.Core.Player.PlayerCore
             if (!value.isPressed)
                 return;
 
-
             Vector2 mousePosition = Mouse.current.position.ReadValue();
-            Ray ray = playerCamera.ScreenPointToRay(mousePosition);
-            if (IsUIObject(ray))
+            if (IsUIObject(mousePosition))
                 return;
 
             _resetSlector();
 
-
+            Ray ray = playerCamera.ScreenPointToRay(mousePosition);
             if (!Physics.Raycast(ray, out RaycastHit hit))
                 return;
 

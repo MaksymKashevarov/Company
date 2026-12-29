@@ -35,6 +35,7 @@ namespace Src.Core.UI
             ActionComponent component = Instantiate( _actionComponent, this.transform);
             ButtonData data = component.GetButtonData();
             data.SetText(action.Name);
+            data.BindAction(action.Execute);
             _actions.Add(component);
         }
 
