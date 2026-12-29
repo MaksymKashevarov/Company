@@ -8,6 +8,7 @@ namespace Src.Core.Objects
         public void AskDelete()
         {
             // Method that is marked as Interface Action meaning that he is included in payload as an action that can be performed on the object. This method should be called when the object is to be deleted.
+            Destroy(this.gameObject);
         }
 
         public GameObject GetGameObject()
